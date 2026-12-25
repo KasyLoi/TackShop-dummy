@@ -4,1123 +4,144 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TACSHOP — Tactical Gear E-Shop</title>
-  <link rel="icon" type="image/jpeg" href="aset/Gemini_Generated_Image_548e101cde57df96.jpeg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
-  <script>
-  let currentPrice = 0;
-  let currentName = '';
-
-  function formatRupiah(num) {
-    return new Intl.NumberFormat('id-ID', {
-      style: 'currency',
-      currency: 'IDR',
-      maximumFractionDigits: 0
-    }).format(num);
-  }
-
-  function openCheckout(name, price) {
-    currentName = name;
-    currentPrice = price;
-    document.getElementById('coProductName').textContent = name;
-    document.getElementById('coProductPrice').textContent = formatRupiah(price);
-    document.getElementById('coQty').value = 1;
-    document.getElementById('coFormWrap').style.display = 'block';
-    document.getElementById('coSuccess').style.display = 'none';
-    updateTotal();
-    document.getElementById('coBackdrop').classList.add('open');
-  }
-
-  function closeCheckout() {
-    document.getElementById('coBackdrop').classList.remove('open');
-  }
-
-  function updateTotal() {
-    const qty = Math.max(1, Number(document.getElementById('coQty').value) || 1);
-    document.getElementById('coTotal').textContent = formatRupiah(currentPrice * qty);
-  }
-
-  function submitCheckout(e) {
-    e.preventDefault();
-    const qty = Math.max(1, Number(document.getElementById('coQty').value) || 1);
-    const buyer = document.getElementById('coName').value.trim();
-    const pay = document.getElementById('coPay').value;
-    const total = formatRupiah(currentPrice * qty);
-    const orderId = 'TAC-' + Math.floor(1000 + Math.random() * 9000);
-
-    document.getElementById('coFormWrap').style.display = 'none';
-    document.getElementById('coSuccess').style.display = 'block';
-    document.getElementById('coSuccessMsg').innerHTML =
-      `Terima kasih, <strong>${buyer}</strong>.<br>ID Pesanan: <strong>${orderId}</strong><br>${qty}× ${currentName} (${pay}) — <strong>${total}</strong>`;
-    document.getElementById('coForm').reset();
-  }
-</script>
 </head>
 <body>
-
-  <div class="topbar">
-    <div class="container topbar-inner">
-      <div class="topbar-msg">
-        <span>GRATIS ONGKIR untuk pesanan min. Rp 3.000.000 · Gunakan kode <strong>TAC10</strong></span>
-      </div>
-      <div class="topbar-right">
-        <span class="demo-pill">Template Statis</span>
-      </div>
-    </div>
-  </div>
-
+  <!-- HEADER -->
   <header class="site-header">
     <div class="container header-inner">
       <a href="#beranda" class="brand">
         <img src="aset/Gemini_Generated_Image_548e101cde57df96.jpeg" alt="Logo TACSHOP" class="brand-logo" />
-        <div class="brand-text">
+        <div>
           <span class="brand-name">TACSHOP</span>
           <span class="brand-sub">Tactical Gear E-Shop</span>
         </div>
       </a>
 
-      <nav class="main-nav" aria-label="Navigasi utama">
-        <a href="#beranda" class="active">Beranda</a>
-        <a href="#kategori">Kategori</a>
+      <nav class="main-nav">
+        <a href="#beranda">Beranda</a>
         <a href="#katalog">Katalog</a>
-        <a href="#paket">Paket Loadout</a>
         <a href="#tentang">Tentang</a>
       </nav>
 
-      <div class="header-actions">
-        <a href="#katalog" class="cart-btn">Lihat Katalog</a>
-      </div>
+      <button type="button" class="cart-btn" id="openCartBtn">
+        Keranjang (<span id="cartCount">0</span>)
+      </button>
     </div>
   </header>
 
   <main>
+    <!-- HERO -->
     <section class="hero" id="beranda">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <span class="eyebrow">Koleksi Resmi 2026 · 35 Unit Kurasi</span>
-          <h1 class="hero-title">
-            Perlengkapan <span class="accent">Taktis</span><br />
-            Siap <span class="olive">Medan Berat</span>
-          </h1>
-          <p class="hero-desc">
-            Jelajahi etalase lengkap <strong>TACSHOP</strong> — mulai dari ransel Cordura 1000D, plate carrier, sepatu boots coyote tan, bilah survival G10, hingga lini koleksi rifle, SMG, sniper, shotgun, dan box edisi resmi TACSHOP.
-          </p>
-          <div class="hero-actions">
-            <a href="#katalog" class="btn btn-primary">Jelajahi Katalog</a>
-            <a href="#paket" class="btn btn-outline">Lihat Paket Loadout</a>
-          </div>
-          <div class="hero-stats">
-            <div class="hero-stat">
-              <strong>35</strong>
-              <span>Produk Kurasi</span>
-            </div>
-            <div class="hero-stat">
-              <strong>8</strong>
-              <span>Kategori Utama</span>
-            </div>
-            <div class="hero-stat">
-              <strong>4.9★</strong>
-              <span>Rating Koleksi</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="hero-spotlight">
-          <div class="spotlight-stage">
-            <img src="aset/Gemini_Generated_Image_703d4845dfc36063.jpeg" alt="Assault Backpack 35L OD" />
-            <div class="spotlight-corner">
-              <span class="tag-badge">TERLARIS</span>
-              <span class="tag-badge mono">TS-BP-035</span>
-            </div>
-            <div class="spotlight-info">
-              <div class="spotlight-meta">
-                <div class="spotlight-cat">Gear & Apparel</div>
-                <div class="spotlight-name">Assault Backpack 35L OD</div>
-                <div class="spotlight-price">Rp 1.450.000</div>
-              </div>
-              <a href="#katalog" class="btn btn-primary btn-sm">Detail</a>
-            </div>
-          </div>
-        </div>
+      <div class="container">
+        <p class="eyebrow">Koleksi Resmi 2026</p>
+        <h1 class="hero-title">Perlengkapan <span>Taktis</span> Siap Medan Berat</h1>
+        <p class="hero-desc">
+          Temukan koleksi lengkap ransel, jaket, sepatu boots, bilah survival, hingga unit display resmi TACSHOP dalam satu etalase sederhana.
+        </p>
+        <a href="#katalog" class="btn btn-primary">Lihat Katalog</a>
       </div>
     </section>
 
-    <section class="trust-strip">
-      <div class="container trust-grid">
-        <div class="trust-item">
-          <div class="trust-icon">⬡</div>
-          <div>
-            <strong>Kurasi Presisi</strong>
-            <span>Standar detail visual konsisten</span>
-          </div>
-        </div>
-        <div class="trust-item">
-          <div class="trust-icon">▣</div>
-          <div>
-            <strong>Gratis Ongkir</strong>
-            <span>Min. transaksi Rp 3 juta</span>
-          </div>
-        </div>
-        <div class="trust-item">
-          <div class="trust-icon">▤</div>
-          <div>
-            <strong>Spesifikasi Jelas</strong>
-            <span>Informasi lengkap tiap item</span>
-          </div>
-        </div>
-        <div class="trust-item">
-          <div class="trust-icon">✓</div>
-          <div>
-            <strong>Tampilan Ringan</strong>
-            <span>100% HTML & CSS murni</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="kategori">
+    <!-- KATALOG -->
+    <section class="section" id="katalog">
       <div class="container">
         <div class="section-header">
-          <div>
-            <span class="eyebrow">Jelajah Cepat</span>
-            <h2 class="section-title">Kategori Produk</h2>
-            <p class="section-subtitle">Pilih dari 8 kategori perlengkapan dan koleksi resmi TACSHOP.</p>
-          </div>
+          <h2>Katalog Produk</h2>
+          <p id="resultsCount">Menampilkan semua produk</p>
         </div>
-        <div class="categories-grid">
-          <a href="#kat-gear" class="cat-card active">
-            <div class="cat-thumb">
-              <img src="aset/Gemini_Generated_Image_703d4845dfc36063.jpeg" alt="Gear & Apparel" />
-            </div>
-            <div class="cat-info">
-              <div class="cat-name">Gear &amp; Apparel</div>
-              <div class="cat-desc">Ransel, rompi, jaket, sepatu &amp; sarung tangan</div>
-              <span class="cat-count">5 ITEM</span>
-            </div>
-          </a>
 
-          <a href="#kat-blades" class="cat-card">
-            <div class="cat-thumb">
-              <img src="aset/Gemini_Generated_Image_192b0d132a9bddd8.jpeg" alt="Blades & Tools" />
-            </div>
-            <div class="cat-info">
-              <div class="cat-name">Blades &amp; Tools</div>
-              <div class="cat-desc">Pisau survival, tomahawk, kukri &amp; baton</div>
-              <span class="cat-count">5 ITEM</span>
-            </div>
-          </a>
-
-          <a href="#kat-pistols" class="cat-card">
-            <div class="cat-thumb">
-              <img src="aset/3757beb7-33b6-49e3-acd5-987be5429c2f.webp" alt="Pistols" />
-            </div>
-            <div class="cat-info">
-              <div class="cat-name">Pistols</div>
-              <div class="cat-desc">Sidearm taktis &amp; optics-ready series</div>
-              <span class="cat-count">5 ITEM</span>
-            </div>
-          </a>
-
-          <a href="#kat-rifles" class="cat-card">
-            <div class="cat-thumb">
-              <img src="aset/4a536a98-abdf-41d7-b879-ab8c24851c0b.webp" alt="Rifles" />
-            </div>
-            <div class="cat-info">
-              <div class="cat-name">Rifles</div>
-              <div class="cat-desc">Carbine modular &amp; bullpup series</div>
-              <span class="cat-count">5 ITEM</span>
-            </div>
-          </a>
-
-          <a href="#kat-smg" class="cat-card">
-            <div class="cat-thumb">
-              <img src="aset/8c0dfaa7-82a5-43c3-9536-74530bba8a10.webp" alt="SMG" />
-            </div>
-            <div class="cat-info">
-              <div class="cat-name">SMG</div>
-              <div class="cat-desc">Platform CQB modern &amp; klasik</div>
-              <span class="cat-count">5 ITEM</span>
-            </div>
-          </a>
-
-          <a href="#kat-sniper" class="cat-card">
-            <div class="cat-thumb">
-              <img src="aset/a5f1fa16-cae9-4c84-ab4b-7e8856e6f012.webp" alt="Sniper & DMR" />
-            </div>
-            <div class="cat-info">
-              <div class="cat-name">Sniper &amp; DMR</div>
-              <div class="cat-desc">Bolt-action &amp; marksman presisi tinggi</div>
-              <span class="cat-count">4 ITEM</span>
-            </div>
-          </a>
-
-          <a href="#kat-shotgun" class="cat-card">
-            <div class="cat-thumb">
-              <img src="aset/7b48f086-642f-45ef-b593-1085b4b04517.webp" alt="Shotguns" />
-            </div>
-            <div class="cat-info">
-              <div class="cat-name">Shotguns</div>
-              <div class="cat-desc">Pump-action &amp; semi-auto breacher</div>
-              <span class="cat-count">2 ITEM</span>
-            </div>
-          </a>
-
-          <a href="#kat-ammo" class="cat-card">
-            <div class="cat-thumb">
-              <img src="aset/9db4e569-3644-4dbe-95fa-2acbf69e0f40.webp" alt="Ammunition" />
-            </div>
-            <div class="cat-info">
-              <div class="cat-name">Ammunition</div>
-              <div class="cat-desc">Kotak amunisi resmi TACSHOP display</div>
-              <span class="cat-count">4 ITEM</span>
-            </div>
-          </a>
+        <!-- PENCARIAN & FILTER -->
+        <div class="controls">
+          <input type="search" id="searchInput" class="search-input" placeholder="Cari nama produk atau SKU..." />
+          <div class="filter-pills" id="filterPills"></div>
         </div>
+
+        <!-- GRID PRODUK -->
+        <div class="product-grid" id="productGrid"></div>
       </div>
     </section>
 
-    <!-- CATALOG -->
-    <section class="section catalog-section" id="katalog">
-    <div class="container">
-        <div class="section-header">
+    <!-- TENTANG -->
+    <section class="section about-section" id="tentang">
+      <div class="container about-box">
+        <img src="aset/Gemini_Generated_Image_548e101cde57df96.jpeg" alt="Logo TACSHOP" class="about-logo" />
         <div>
-            <span class="eyebrow">Etalase Lengkap</span>
-            <h2 class="section-title">Katalog TACSHOP</h2>
-            <p class="section-subtitle">Seluruh 35 koleksi perlengkapan dan unit resmi TACSHOP</p>
-        </div>
-        </div>
-
-        <div class="product-grid">
-        <!-- ==================== GEAR & APPAREL (5) ==================== -->
-        <h3 class="catalog-group-title" id="kat-gear">Gear &amp; Apparel</h3>
-        <article class="product-card">
-            <div class="product-media">
-            <img src="aset/Gemini_Generated_Image_703d4845dfc36063.jpeg" alt="Assault Backpack 35L OD" />
-            <div class="product-badges"><span class="p-badge gold">TERLARIS</span></div>
-            </div>
-            <div class="product-body">
-            <div class="product-meta-row"><span class="product-cat-label">Gear &amp; Apparel</span><span>TS-BP-035</span></div>
-            <h3 class="product-title">Assault Backpack 35L OD</h3>
-            <p class="product-spec-line">Cordura 1000D · Laser-cut MOLLE · Handle paracord</p>
-            <div class="product-rating"><span class="stars">★★★★★</span><span>4.9 (128)</span></div>
-            <div class="product-footer">
-                <div class="price-block"><span class="price-old">Rp 1.690.000</span><span class="price-now">Rp 1.450.000</span></div>
-            <button type="button" class="add-btn" onclick="openCheckout('Assault Backpack 35L OD', 1450000)">Beli</button>
-            </div>
-            </div>
-        </article>
-
-        <article class="product-card">
-            <div class="product-media">
-            <img src="aset/Gemini_Generated_Image_703d4845dfc36063 (1).jpeg" alt="Combat Side-Zip Boots Tan" />
-            <div class="product-badges"><span class="p-badge olive">BARU</span></div>
-            </div>
-            <div class="product-body">
-            <div class="product-meta-row"><span class="product-cat-label">Gear &amp; Apparel</span><span>TS-BT-008</span></div>
-            <h3 class="product-title">Combat Side-Zip Boots Tan</h3>
-            <p class="product-spec-line">Suede Coyote Tan · Resleting samping · Sol anti-slip</p>
-            <div class="product-rating"><span class="stars">★★★★★</span><span>4.8 (74)</span></div>
-            <div class="product-footer">
-                <div class="price-block"><span class="price-now">Rp 1.890.000</span></div>
-            <button type="button" class="add-btn" onclick="openCheckout('Combat Side-Zip Boots Tan', 1890000)">Beli</button>
-            </div>
-            </div>
-        </article>
-
-        <article class="product-card">
-            <div class="product-media">
-            <img src="aset/Gemini_Generated_Image_703d4845dfc36063 (2).jpeg" alt="Modular Plate Carrier Vest" />
-            <div class="product-badges"><span class="p-badge gold">UNGGULAN</span></div>
-            </div>
-            <div class="product-body">
-            <div class="product-meta-row"><span class="product-cat-label">Gear &amp; Apparel</span><span>TS-PC-004</span></div>
-            <h3 class="product-title">Modular Plate Carrier Vest</h3>
-            <p class="product-spec-line">Quick-release cummerbund · Triple mag &amp; radio pouch</p>
-            <div class="product-rating"><span class="stars">★★★★★</span><span>4.9 (91)</span></div>
-            <div class="product-footer">
-                <div class="price-block"><span class="price-old">Rp 2.950.000</span><span class="price-now">Rp 2.650.000</span></div>
-            <button type="button" class="add-btn" onclick="openCheckout('Modular Plate Carrier Vest', 2650000)">Beli</button>
-            </div>
-            </div>
-        </article>
-
-        <article class="product-card">
-            <div class="product-media">
-            <img src="aset/Gemini_Generated_Image_703d4845dfc36063 (3).jpeg" alt="Softshell Hooded Jacket OD" />
-            <div class="product-badges"><span class="p-badge olive">PRO</span></div>
-            </div>
-            <div class="product-body">
-            <div class="product-meta-row"><span class="product-cat-label">Gear &amp; Apparel</span><span>TS-JK-012</span></div>
-            <h3 class="product-title">Softshell Hooded Jacket OD</h3>
-            <p class="product-spec-line">Windproof &amp; water-repellent · Saku lengan velcro</p>
-            <div class="product-rating"><span class="stars">★★★★★</span><span>4.8 (103)</span></div>
-            <div class="product-footer">
-                <div class="price-block"><span class="price-now">Rp 1.290.000</span></div>
-            <button type="button" class="add-btn" onclick="openCheckout('Softshell Hooded Jacket OD', 1290000)">Beli</button>
-            </div>
-            </div>
-        </article>
-
-        <article class="product-card">
-            <div class="product-media">
-            <img src="aset/Gemini_Generated_Image_703d4845dfc36063 (4).jpeg" alt="Hard-Knuckle Carbon Gloves" />
-            <div class="product-badges"><span class="p-badge gold">TERLARIS</span></div>
-            </div>
-            <div class="product-body">
-            <div class="product-meta-row"><span class="product-cat-label">Gear &amp; Apparel</span><span>TS-GL-021</span></div>
-            <h3 class="product-title">Hard-Knuckle Carbon Gloves</h3>
-            <p class="product-spec-line">Pelindung buku karbon · Telapak anti-slip bertekstur</p>
-            <div class="product-rating"><span class="stars">★★★★★</span><span>4.7 (164)</span></div>
-            <div class="product-footer">
-                <div class="price-block"><span class="price-old">Rp 560.000</span><span class="price-now">Rp 485.000</span></div>
-            <button type="button" class="add-btn" onclick="openCheckout('Hard-Knuckle Carbon Gloves', 485000)">Beli</button>
-            </div>
-            </div>
-        </article>
-
-        <!-- ==================== BLADES & TOOLS (5) ==================== -->
-        <div class="catalog-group-title" id="kat-blades">Blades &amp; Tools</div>
-        <article class="product-card">
-            <div class="product-media">
-            <img src="aset/Gemini_Generated_Image_192b0d132a9bddd8.jpeg" alt="Recon Fixed-Blade Knife G10" />
-            <div class="product-badges"><span class="p-badge gold">UNGGULAN</span></div>
-            </div>
-            <div class="product-body">
-            <div class="product-meta-row"><span class="product-cat-label">Blades &amp; Tools</span><span>TS-KN-101</span></div>
-            <h3 class="product-title">Recon Fixed-Blade Knife G10</h3>
-            <p class="product-spec-line">Full-tang matte black · Gagang G10 OD · Sarung Kydex</p>
-            <div class="product-rating"><span class="stars">★★★★★</span><span>4.9 (82)</span></div>
-            <div class="product-footer">
-                <div class="price-block"><span class="price-old">Rp 1.050.000</span><span class="price-now">Rp 920.000</span></div>
-            <button type="button" class="add-btn" onclick="openCheckout('Recon Fixed-Blade Knife G10', 920000)">Beli</button>
-            </div>
-            </div>
-        </article>
-
-        <article class="product-card">
-            <div class="product-media">
-            <img src="aset/Gemini_Generated_Image_192b0d132a9bddd8 (1).jpeg" alt="Breaching Tomahawk Axe Tan" />
-            <div class="product-badges"><span class="p-badge olive">PRO</span></div>
-            </div>
-            <div class="product-body">
-            <div class="product-meta-row"><span class="product-cat-label">Blades &amp; Tools</span><span>TS-AX-104</span></div>
-            <h3 class="product-title">Breaching Tomahawk Axe Tan</h3>
-            <p class="product-spec-line">Kepala baja hitam + spike · Grip nylon tan · Kydex</p>
-            <div class="product-rating"><span class="stars">★★★★★</span><span>4.8 (49)</span></div>
-            <div class="product-footer">
-                <div class="price-block"><span class="price-now">Rp 1.380.000</span></div>
-            <button type="button" class="add-btn" onclick="openCheckout('Breaching Tomahawk Axe Tan', 1380000)">Beli</button>
-            </div>
-            </div>
-        </article>
-
-        <article class="product-card">
-            <div class="product-media">
-            <img src="aset/Gemini_Generated_Image_192b0d132a9bddd8 (2).jpeg" alt="Tactical Folding Knife Serrated" />
-            <div class="product-badges"><span class="p-badge gold">TERLARIS</span></div>
-            </div>
-            <div class="product-body">
-            <div class="product-meta-row"><span class="product-cat-label">Blades &amp; Tools</span><span>TS-KF-108</span></div>
-            <h3 class="product-title">Tactical Folding Knife Serrated</h3>
-            <p class="product-spec-line">Bilah combo serrated · G10 camo · Pocket clip</p>
-            <div class="product-rating"><span class="stars">★★★★★</span><span>4.8 (141)</span></div>
-            <div class="product-footer">
-                <div class="price-block"><span class="price-old">Rp 640.000</span><span class="price-now">Rp 560.000</span></div>
-            <button type="button" class="add-btn" onclick="openCheckout('Tactical Folding Knife Serrated', 560000)">Beli</button>
-            </div>
-            </div>
-        </article>
-
-        <article class="product-card">
-            <div class="product-media">
-            <img src="aset/Gemini_Generated_Image_192b0d132a9bddd8 (3).jpeg" alt="Kukri Combat Machete OD" />
-            </div>
-            <div class="product-body">
-            <div class="product-meta-row"><span class="product-cat-label">Blades &amp; Tools</span><span>TS-KK-112</span></div>
-            <h3 class="product-title">Kukri Combat Machete OD</h3>
-            <p class="product-spec-line">Profil bilah lengkung Kukri · Gagang karet · Sarung nilon</p>
-            <div class="product-rating"><span class="stars">★★★★★</span><span>4.7 (56)</span></div>
-            <div class="product-footer">
-                <div class="price-block"><span class="price-now">Rp 1.120.000</span></div>
-            <button type="button" class="add-btn" onclick="openCheckout('Kukri Combat Machete OD', 1120000)">Beli</button>
-            </div>
-            </div>
-        </article>
-
-        <article class="product-card">
-            <div class="product-media">
-            <img src="aset/Gemini_Generated_Image_192b0d132a9bddd8 (4).jpeg" alt="Steel Telescopic Baton 21&quot;" />
-            <div class="product-badges"><span class="p-badge olive">BARU</span></div>
-            </div>
-            <div class="product-body">
-            <div class="product-meta-row"><span class="product-cat-label">Blades &amp; Tools</span><span>TS-BT-119</span></div>
-            <h3 class="product-title">Steel Telescopic Baton 21</h3>
-            <p class="product-spec-line">Baja hitam 3-segmen · Grip knurled · Pouch sabuk</p>
-            <div class="product-rating"><span class="stars">★★★★★</span><span>4.6 (63)</span></div>
-            <div class="product-footer">
-                <div class="price-block"><span class="price-now">Rp 640.000</span></div>
-            <button type="button" class="add-btn" onclick="openCheckout('Steel Telescopic Baton 21', 640000)">Beli</button>
-            </div>
-            </div>
-        </article>
-
-        <!-- ==================== PISTOLS (5) ==================== -->
-        <div class="catalog-group-title" id="kat-pistols">Pistols</div>
-        <article class="product-card">
-            <div class="product-media">
-            <img src="aset/3757beb7-33b6-49e3-acd5-987be5429c2f.webp" alt="G19 Tactical RMR + Light" />
-            <div class="product-badges"><span class="p-badge gold">UNGGULAN</span></div>
-            </div>
-            <div class="product-body">
-            <div class="product-meta-row"><span class="product-cat-label">Pistols</span><span>TS-PS-201</span></div>
-            <h3 class="product-title">G19 Tactical RMR + Light</h3>
-            <p class="product-spec-line">Red dot RMR · Senter rail · Threaded barrel + mag cadangan</p>
-            <div class="product-rating"><span class="stars">★★★★★</span><span>4.9 (112)</span></div>
-            <div class="product-footer">
-                <div class="price-block"><span class="price-old">Rp 3.850.000</span><span class="price-now">Rp 3.450.000</span></div>
-            <button type="button" class="add-btn" onclick="openCheckout('G19 Tactical RMR + Light', 3450000)">Beli</button>
-            </div>
-            </div>
-        </article>
-
-        <article class="product-card">
-            <div class="product-media">
-            <img src="aset/cc3726ce-d8ef-4346-9e6d-ef6d4b2eee31.webp" alt="Desert Compact FDE Two-Tone" />
-            <div class="product-badges"><span class="p-badge olive">BARU</span></div>
-            </div>
-            <div class="product-body">
-            <div class="product-meta-row"><span class="product-cat-label">Pistols</span><span>TS-PS-202</span></div>
-            <h3 class="product-title">Desert Compact FDE Two-Tone</h3>
-            <p class="product-spec-line">Frame Coyote Tan · Slide hitam · Rail Picatinny</p>
-            <div class="product-rating"><span class="stars">★★★★★</span><span>4.8 (67)</span></div>
-            <div class="product-footer">
-                <div class="price-block"><span class="price-now">Rp 2.980.000</span></div>
-            <button type="button" class="add-btn" onclick="openCheckout('Desert Compact FDE Two-Tone', 2980000)">Beli</button>
-            </div>
-            </div>
-        </article>
-
-        <article class="product-card">
-            <div class="product-media">
-            <img src="aset/8a5d236e-a702-4521-b624-5425454d33d2.webp" alt="1911 Operator G10 Rail" />
-            <div class="product-badges"><span class="p-badge olive">KLASIK</span></div>
-            </div>
-            <div class="product-body">
-            <div class="product-meta-row"><span class="product-cat-label">Pistols</span><span>TS-PS-203</span></div>
-            <h3 class="product-title">1911 Operator G10 Rail</h3>
-            <p class="product-spec-line">Full metal hitam · Grip G10 Olive · Beavertail safety</p>
-            <div class="product-rating"><span class="stars">★★★★★</span><span>4.9 (95)</span></div>
-            <div class="product-footer">
-                <div class="price-block"><span class="price-old">Rp 3.990.000</span><span class="price-now">Rp 3.650.000</span></div>
-            <button type="button" class="add-btn" onclick="openCheckout('1911 Operator G10 Rail', 3650000)">Beli</button>
-            </div>
-            </div>
-        </article>
-
-        <article class="product-card">
-            <div class="product-media">
-            <img src="aset/41f49939-38f6-479b-9dcc-4e7c272f61bd.webp" alt="Subcompact Optics-Ready" />
-            </div>
-            <div class="product-body">
-            <div class="product-meta-row"><span class="product-cat-label">Pistols</span><span>TS-PS-204</span></div>
-            <h3 class="product-title">Subcompact Optics-Ready</h3>
-            <p class="product-spec-line">Dimensi ringkas · Optik red dot · Senter LED taktis</p>
-            <div class="product-rating"><span class="stars">★★★★★</span><span>4.7 (52)</span></div>
-            <div class="product-footer">
-                <div class="price-block"><span class="price-now">Rp 3.150.000</span></div>
-            <button type="button" class="add-btn" onclick="openCheckout('Subcompact Optics-Ready', 3150000)">Beli</button>
-            </div>
-            </div>
-        </article>
-
-        <article class="product-card">
-            <div class="product-media">
-            <img src="aset/30004b74-1493-4b03-9fd0-b1cbeeef6437.webp" alt="Desert Eagle .50 AE Black" />
-            <div class="product-badges"><span class="p-badge gold">IKONIK</span></div>
-            </div>
-            <div class="product-body">
-            <div class="product-meta-row"><span class="product-cat-label">Pistols</span><span>TS-PS-205</span></div>
-            <h3 class="product-title">Desert Eagle .50 AE Black</h3>
-            <p class="product-spec-line">Siluet magnum ikonik · Top rail Picatinny · Ported barrel</p>
-            <div class="product-rating"><span class="stars">★★★★★</span><span>4.9 (158)</span></div>
-            <div class="product-footer">
-                <div class="price-block"><span class="price-old">Rp 5.200.000</span><span class="price-now">Rp 4.850.000</span></div>
-            <button type="button" class="add-btn" onclick="openCheckout('Desert Eagle .50 AE Black', 4850000)">Beli</button>
-            </div>
-            </div>
-        </article>
-
-        <!-- ==================== RIFLES (5) ==================== -->
-        <div class="catalog-group-title" id="kat-rifles">Rifles</div>
-        <article class="product-card">
-            <div class="product-media">
-            <img src="aset/0877c9bb-d169-4715-ae52-721509c3a70c.webp" alt="AK-104 Tactical Modernized" />
-            <div class="product-badges"><span class="p-badge gold">TERLARIS</span></div>
-            </div>
-            <div class="product-body">
-            <div class="product-meta-row"><span class="product-cat-label">Rifles</span><span>TS-RF-301</span></div>
-            <h3 class="product-title">AK-104 Tactical Modernized</h3>
-            <p class="product-spec-line">Handguard quad-rail · Popor adjustable · Red dot + grip</p>
-            <div class="product-rating"><span class="stars">★★★★★</span><span>4.9 (134)</span></div>
-            <div class="product-footer">
-                <div class="price-block"><span class="price-old">Rp 6.990.000</span><span class="price-now">Rp 6.450.000</span></div>
-            <button type="button" class="add-btn" onclick="openCheckout('AK-104 Tactical Modernized', 6450000)">Beli</button>
-            </div>
-            </div>
-        </article>
-
-        <article class="product-card">
-            <div class="product-media">
-            <img src="aset/947772f6-74c3-4e98-ba20-4d06c6e56754.webp" alt="M4A1 CQB Block II" />
-            <div class="product-badges"><span class="p-badge gold">UNGGULAN</span></div>
-            </div>
-            <div class="product-body">
-            <div class="product-meta-row"><span class="product-cat-label">Rifles</span><span>TS-RF-302</span></div>
-            <h3 class="product-title">M4A1 CQB Block II</h3>
-            <p class="product-spec-line">Holographic sight · Flashlight + pressure pad · Foregrip</p>
-            <div class="product-rating"><span class="stars">★★★★★</span><span>4.9 (176)</span></div>
-            <div class="product-footer">
-                <div class="price-block"><span class="price-now">Rp 6.950.000</span></div>
-            <button type="button" class="add-btn" onclick="openCheckout('M4A1 CQB Block II', 6950000)">Beli</button>
-            </div>
-            </div>
-        </article>
-
-        <article class="product-card">
-            <div class="product-media">
-            <img src="aset/4a536a98-abdf-41d7-b879-ab8c24851c0b.webp" alt="SCAR-L Modular FDE" />
-            <div class="product-badges"><span class="p-badge gold">PRO</span></div>
-            </div>
-            <div class="product-body">
-            <div class="product-meta-row"><span class="product-cat-label">Rifles</span><span>TS-RF-303</span></div>
-            <h3 class="product-title">SCAR-L Modular FDE</h3>
-            <p class="product-spec-line">Flat Dark Earth · Folding stock · Magnifier + angled grip</p>
-            <div class="product-rating"><span class="stars">★★★★★</span><span>5.0 (89)</span></div>
-            <div class="product-footer">
-                <div class="price-block"><span class="price-old">Rp 8.490.000</span><span class="price-now">Rp 7.850.000</span></div>
-            <button type="button" class="add-btn" onclick="openCheckout('SCAR-L Modular FDE', 7850000)">Beli</button>
-            </div>
-            </div>
-        </article>
-
-        <article class="product-card">
-            <div class="product-media">
-            <img src="aset/6ac948eb-78a9-4999-8f25-a4b8522b34bf.webp" alt="FAMAS F1 Bullpup" />
-            <div class="product-badges"><span class="p-badge olive">UNIK</span></div>
-            </div>
-            <div class="product-body">
-            <div class="product-meta-row"><span class="product-cat-label">Rifles</span><span>TS-RF-304</span></div>
-            <h3 class="product-title">FAMAS F1 Bullpup</h3>
-            <p class="product-spec-line">Desain bullpup ikonik · Top rail Picatinny penuh</p>
-            <div class="product-rating"><span class="stars">★★★★★</span><span>4.7 (44)</span></div>
-            <div class="product-footer">
-                <div class="price-block"><span class="price-now">Rp 5.890.000</span></div>
-            <button type="button" class="add-btn" onclick="openCheckout('FAMAS F1 Bullpup', 5890000)">Beli</button>
-            </div>
-            </div>
-        </article>
-
-        <article class="product-card">
-            <div class="product-media">
-            <img src="aset/065ef500-d300-4cb6-bf5a-b2827235e379.webp" alt="Steyr AUG A1 Olive Drab" />
-            <div class="product-badges"><span class="p-badge olive">KLASIK</span></div>
-            </div>
-            <div class="product-body">
-            <div class="product-meta-row"><span class="product-cat-label">Rifles</span><span>TS-RF-305</span></div>
-            <h3 class="product-title">Steyr AUG A1 Olive Drab</h3>
-            <p class="product-spec-line">Bullpup OD Green · Scope terintegrasi · Mag transparan</p>
-            <div class="product-rating"><span class="stars">★★★★★</span><span>4.8 (73)</span></div>
-            <div class="product-footer">
-                <div class="price-block"><span class="price-old">Rp 6.850.000</span><span class="price-now">Rp 6.350.000</span></div>
-            <button type="button" class="add-btn" onclick="openCheckout('Steyr AUG A1 Olive Drab', 6350000)">Beli</button>
-            </div>
-            </div>
-        </article>
-
-        <!-- ==================== SMG (5) ==================== -->
-        <div class="catalog-group-title" id="kat-smg">SMG</div>
-        <article class="product-card">
-            <div class="product-media">
-            <img src="aset/b2385b4b-1227-4990-8beb-afc5009f102f.webp" alt="MP5A5 Tactical Navy" />
-            <div class="product-badges"><span class="p-badge gold">TERLARIS</span></div>
-            </div>
-            <div class="product-body">
-            <div class="product-meta-row"><span class="product-cat-label">SMG</span><span>TS-SM-401</span></div>
-            <h3 class="product-title">MP5A5 Tactical Navy</h3>
-            <p class="product-spec-line">Popor tarik · Micro red dot · Senter rail &amp; grip</p>
-            <div class="product-rating"><span class="stars">★★★★★</span><span>4.9 (121)</span></div>
-            <div class="product-footer">
-                <div class="price-block"><span class="price-now">Rp 5.250.000</span></div>
-            <button type="button" class="add-btn" onclick="openCheckout('MP5A5 Tactical Navy', 5250000)">Beli</button>
-            </div>
-            </div>
-        </article>
-
-        <article class="product-card">
-            <div class="product-media">
-            <img src="aset/fedf111f-7fe1-4624-990f-189d23117152.webp" alt="UMP-45 Folding Stock" />
-            <div class="product-badges"><span class="p-badge olive">BARU</span></div>
-            </div>
-            <div class="product-body">
-            <div class="product-meta-row"><span class="product-cat-label">SMG</span><span>TS-SM-402</span></div>
-            <h3 class="product-title">UMP-45 Folding Stock</h3>
-            <p class="product-spec-line">Bodi polimer ringan · Skeleton folding stock · Red dot</p>
-            <div class="product-rating"><span class="stars">★★★★★</span><span>4.8 (58)</span></div>
-            <div class="product-footer">
-                <div class="price-block"><span class="price-old">Rp 5.400.000</span><span class="price-now">Rp 4.950.000</span></div>
-            <button type="button" class="add-btn" onclick="openCheckout('UMP-45 Folding Stock', 4950000)">Beli</button>
-            </div>
-            </div>
-        </article>
-
-        <article class="product-card">
-            <div class="product-media">
-            <img src="aset/e0d428c4-cbe2-4a90-b4e7-d71e540a84da.webp" alt="MP40 Classic Bakelite" />
-            <div class="product-badges"><span class="p-badge olive">KLASIK</span></div>
-            </div>
-            <div class="product-body">
-            <div class="product-meta-row"><span class="product-cat-label">SMG</span><span>TS-SM-403</span></div>
-            <h3 class="product-title">MP40 Classic Bakelite</h3>
-            <p class="product-spec-line">Finish baja klasik · Aksen bakelite cokelat · Popor lipat</p>
-            <div class="product-rating"><span class="stars">★★★★★</span><span>4.8 (62)</span></div>
-            <div class="product-footer">
-                <div class="price-block"><span class="price-now">Rp 4.650.000</span></div>
-            <button type="button" class="add-btn" onclick="openCheckout('MP40 Classic Bakelite', 4650000)">Beli</button>
-            </div>
-            </div>
-        </article>
-
-        <article class="product-card">
-            <div class="product-media">
-            <img src="aset/db89fb77-6164-4fbb-b925-cf79f932b0d7.webp" alt="M1A1 Thompson Classic" />
-            <div class="product-badges"><span class="p-badge gold">KOLEKTOR</span></div>
-            </div>
-            <div class="product-body">
-            <div class="product-meta-row"><span class="product-cat-label">SMG</span><span>TS-SM-404</span></div>
-            <h3 class="product-title">M1A1 Thompson Classic</h3>
-            <p class="product-spec-line">Popor &amp; foregrip kayu walnut · Magasin baja lurus</p>
-            <div class="product-rating"><span class="stars">★★★★★</span><span>4.9 (84)</span></div>
-            <div class="product-footer">
-                <div class="price-block"><span class="price-old">Rp 5.950.000</span><span class="price-now">Rp 5.550.000</span></div>
-            <button type="button" class="add-btn" onclick="openCheckout('M1A1 Thompson Classic', 5550000)">Beli</button>
-            </div>
-            </div>
-        </article>
-
-        <article class="product-card">
-            <div class="product-media">
-            <img src="aset/8c0dfaa7-82a5-43c3-9536-74530bba8a10.webp" alt="Vector CRB Gen II" />
-            <div class="product-badges"><span class="p-badge gold">PRO</span></div>
-            </div>
-            <div class="product-body">
-            <div class="product-meta-row"><span class="product-cat-label">SMG</span><span>TS-SM-405</span></div>
-            <h3 class="product-title">Vector CRB Gen II</h3>
-            <p class="product-spec-line">Siluet futuristik · Holographic sight · Extended mag</p>
-            <div class="product-rating"><span class="stars">★★★★★</span><span>4.9 (109)</span></div>
-            <div class="product-footer">
-                <div class="price-block"><span class="price-now">Rp 6.750.000</span></div>
-            <button type="button" class="add-btn" onclick="openCheckout('Vector CRB Gen II', 6750000)">Beli</button>
-            </div>
-            </div>
-        </article>
-
-        <!-- ==================== SNIPER & DMR (4) ==================== -->
-        <div class="catalog-group-title" id="kat-sniper">Sniper &amp; DMR</div>
-        <article class="product-card">
-            <div class="product-media">
-            <img src="aset/a5f1fa16-cae9-4c84-ab4b-7e8856e6f012.webp" alt="AWM / L96A1 Olive Drab" />
-            <div class="product-badges"><span class="p-badge gold">UNGGULAN</span></div>
-            </div>
-            <div class="product-body">
-            <div class="product-meta-row"><span class="product-cat-label">Sniper &amp; DMR</span><span>TS-SN-501</span></div>
-            <h3 class="product-title">AWM / L96A1 Olive Drab</h3>
-            <p class="product-spec-line">Chassis OD Green · Scope long-range · Bipod + monopod</p>
-            <div class="product-rating"><span class="stars">★★★★★</span><span>5.0 (147)</span></div>
-            <div class="product-footer">
-                <div class="price-block"><span class="price-old">Rp 9.600.000</span><span class="price-now">Rp 8.950.000</span></div>
-            <button type="button" class="add-btn" onclick="openCheckout('AWM / L96A1 Olive Drab', 8950000)">Beli</button>
-            </div>
-            </div>
-        </article>
-
-        <article class="product-card">
-            <div class="product-media">
-            <img src="aset/924eaadf-69b6-4a18-b27a-406526279a57.webp" alt="M82A1 .50 BMG Anti-Materiel" />
-            <div class="product-badges"><span class="p-badge gold">FLAGSHIP</span></div>
-            </div>
-            <div class="product-body">
-            <div class="product-meta-row"><span class="product-cat-label">Sniper &amp; DMR</span><span>TS-SN-502</span></div>
-            <h3 class="product-title">M82A1 .50 BMG Anti-Materiel</h3>
-            <p class="product-spec-line">Muzzle brake besar · Carry handle · Heavy bipod &amp; scope</p>
-            <div class="product-rating"><span class="stars">★★★★★</span><span>5.0 (96)</span></div>
-            <div class="product-footer">
-                <div class="price-block"><span class="price-old">Rp 15.800.000</span><span class="price-now">Rp 14.500.000</span></div>
-            <button type="button" class="add-btn" onclick="openCheckout('M82A1 .50 BMG Anti-Materiel', 14500000)">Beli</button>
-            </div>
-            </div>
-        </article>
-
-        <article class="product-card">
-            <div class="product-media">
-            <img src="aset/21196440-496b-4d04-ae5e-4f9d62df2fde.webp" alt="M24 SWS Bolt-Action OD" />
-            <div class="product-badges"><span class="p-badge olive">PRO</span></div>
-            </div>
-            <div class="product-body">
-            <div class="product-meta-row"><span class="product-cat-label">Sniper &amp; DMR</span><span>TS-SN-503</span></div>
-            <h3 class="product-title">M24 SWS Bolt-Action OD</h3>
-            <p class="product-spec-line">Popor olive bertekstur · Cheek riser · Scope &amp; bipod</p>
-            <div class="product-rating"><span class="stars">★★★★★</span><span>4.8 (71)</span></div>
-            <div class="product-footer">
-                <div class="price-block"><span class="price-now">Rp 7.450.000</span></div>
-            <button type="button" class="add-btn" onclick="openCheckout('M24 SWS Bolt-Action OD', 7450000)">Beli</button>
-            </div>
-            </div>
-        </article>
-
-        <article class="product-card">
-            <div class="product-media">
-            <img src="aset/9ca5207d-c9d1-48e4-8394-d73f6e17aa8c.webp" alt="SVD Dragunov Wood" />
-            <div class="product-badges"><span class="p-badge olive">KLASIK</span></div>
-            </div>
-            <div class="product-body">
-            <div class="product-meta-row"><span class="product-cat-label">Sniper &amp; DMR</span><span>TS-SN-504</span></div>
-            <h3 class="product-title">SVD Dragunov Wood</h3>
-            <p class="product-spec-line">Popor kayu skeleton · Cheek pad kulit · PSO-1 style scope</p>
-            <div class="product-rating"><span class="stars">★★★★★</span><span>4.9 (102)</span></div>
-            <div class="product-footer">
-                <div class="price-block"><span class="price-old">Rp 8.900.000</span><span class="price-now">Rp 8.250.000</span></div>
-            <button type="button" class="add-btn" onclick="openCheckout('SVD Dragunov Wood', 8250000)">Beli</button>
-            </div>
-            </div>
-        </article>
-
-        <!-- ==================== SHOTGUNS (2) ==================== -->
-        <div class="catalog-group-title" id="kat-shotguns">Shotguns</div>
-        <article class="product-card">
-            <div class="product-media">
-            <img src="aset/75d6b6d2-f4d7-4da0-8ed6-ce277384db32.webp" alt="M870 Breacher Tactical" />
-            <div class="product-badges"><span class="p-badge olive">BARU</span></div>
-            </div>
-            <div class="product-body">
-            <div class="product-meta-row"><span class="product-cat-label">Shotguns</span><span>TS-SG-601</span></div>
-            <h3 class="product-title">M870 Breacher Tactical</h3>
-            <p class="product-spec-line">Heat shield · Popor shell-holder · Rail &amp; saddle card</p>
-            <div class="product-rating"><span class="stars">★★★★★</span><span>4.8 (69)</span></div>
-            <div class="product-footer">
-                <div class="price-block"><span class="price-now">Rp 4.250.000</span></div>
-            <button type="button" class="add-btn" onclick="openCheckout('M870 Breacher Tactical', 4250000)">Beli</button>
-            </div>
-            </div>
-        </article>
-
-        <article class="product-card">
-            <div class="product-media">
-            <img src="aset/7b48f086-642f-45ef-b593-1085b4b04517.webp" alt="M4 Super 90 Semi-Auto" />
-            <div class="product-badges"><span class="p-badge gold">TERLARIS</span></div>
-            </div>
-            <div class="product-body">
-            <div class="product-meta-row"><span class="product-cat-label">Shotguns</span><span>TS-SG-602</span></div>
-            <h3 class="product-title">M4 Super 90 Semi-Auto</h3>
-            <p class="product-spec-line">Receiver titanium grey · Red dot rail · 4 shell display</p>
-            <div class="product-rating"><span class="stars">★★★★★</span><span>4.9 (88)</span></div>
-            <div class="product-footer">
-                <div class="price-block"><span class="price-old">Rp 6.150.000</span><span class="price-now">Rp 5.650.000</span></div>
-            <button type="button" class="add-btn" onclick="openCheckout('M4 Super 90 Semi-Auto', 5650000)">Beli</button>
-            </div>
-            </div>
-        </article>
-
-        <!-- ==================== AMMUNITION (4) ==================== -->
-        <div class="catalog-group-title" id="kat-ammunition">Ammunition</div>
-        <article class="product-card">
-            <div class="product-media">
-            <img src="aset/9db4e569-3644-4dbe-95fa-2acbf69e0f40.webp" alt="TACSHOP 9mm Luger (50 Rds)" />
-            <div class="product-badges"><span class="p-badge olive">RESMI</span></div>
-            </div>
-            <div class="product-body">
-            <div class="product-meta-row"><span class="product-cat-label">Ammunition</span><span>TS-AM-901</span></div>
-            <h3 class="product-title">TACSHOP 9mm Luger (50 Rds)</h3>
-            <p class="product-spec-line">50 Rounds · 115 Grain FMJ · Box eksklusif TACSHOP</p>
-            <div class="product-rating"><span class="stars">★★★★★</span><span>4.8 (189)</span></div>
-            <div class="product-footer">
-                <div class="price-block"><span class="price-now">Rp 320.000</span></div>
-            <button type="button" class="add-btn" onclick="openCheckout('TACSHOP 9mm Luger (50 Rds)', 320000)">Beli</button>
-            </div>
-            </div>
-        </article>
-
-        <article class="product-card">
-            <div class="product-media">
-            <img src="aset/73fc15a8-07c0-45ab-9ffb-59b6b57c10d0.webp" alt="TACSHOP .45 ACP (50 Rds)" />
-            <div class="product-badges"><span class="p-badge olive">RESMI</span></div>
-            </div>
-            <div class="product-body">
-            <div class="product-meta-row"><span class="product-cat-label">Ammunition</span><span>TS-AM-450</span></div>
-            <h3 class="product-title">TACSHOP .45 ACP (50 Rds)</h3>
-            <p class="product-spec-line">50 Rounds · 230 Grain FMJ · Auto Colt Pistol</p>
-            <div class="product-rating"><span class="stars">★★★★★</span><span>4.8 (112)</span></div>
-            <div class="product-footer">
-                <div class="price-block"><span class="price-old">Rp 460.000</span><span class="price-now">Rp 410.000</span></div>
-            <button type="button" class="add-btn" onclick="openCheckout('TACSHOP .45 ACP (50 Rds)', 410000)">Beli</button>
-            </div>
-            </div>
-        </article>
-
-        <article class="product-card">
-            <div class="product-media">
-            <img src="aset/82171482-3185-4d7d-a1f7-e9a1258be66b.webp" alt="TACSHOP 5.56x45mm NATO (20 Rds)" />
-            <div class="product-badges"><span class="p-badge gold">TERLARIS</span></div>
-            </div>
-            <div class="product-body">
-            <div class="product-meta-row"><span class="product-cat-label">Ammunition</span><span>TS-AM-556</span></div>
-            <h3 class="product-title">TACSHOP 5.56×45mm NATO (20 Rds)</h3>
-            <p class="product-spec-line">20 Rounds · 55 Grain M193 FMJ Ball · Tactical Rifle</p>
-            <div class="product-rating"><span class="stars">★★★★★</span><span>4.9 (164)</span></div>
-            <div class="product-footer">
-                <div class="price-block"><span class="price-now">Rp 390.000</span></div>
-            <button type="button" class="add-btn" onclick="openCheckout('TACSHOP 5.56×45mm NATO (20 Rds)', 390000)">Beli</button>
-            </div>
-            </div>
-        </article>
-
-        <article class="product-card">
-            <div class="product-media">
-            <img src="aset/16bbe4b2-02b5-4802-9695-4be7aa37d85c.webp" alt="TACSHOP 12 Gauge Buckshot (25 Rds)" />
-            <div class="product-badges"><span class="p-badge olive">RESMI</span></div>
-            </div>
-            <div class="product-body">
-            <div class="product-meta-row"><span class="product-cat-label">Ammunition</span><span>TS-AM-12G</span></div>
-            <h3 class="product-title">TACSHOP 12 Gauge Buckshot (25 Rds)</h3>
-            <p class="product-spec-line">25 Shotshells · 00 Buckshot · 2-3/4 Inch · Tri-Color</p>
-            <div class="product-rating"><span class="stars">★★★★★</span><span>4.8 (94)</span></div>
-            <div class="product-footer">
-                <div class="price-block"><span class="price-now">Rp 450.000</span></div>
-            <button type="button" class="add-btn" onclick="openCheckout('TACSHOP 12 Gauge Buckshot (25 Rds)', 450000)">Beli</button>
-            </div>
-            </div>
-        </article>
-        </div>
-    </div>
-    </section>
-
-
-    <section class="section" id="paket">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="eyebrow">Hemat Lebih Banyak</span>
-            <h2 class="section-title">Paket Loadout Pilihan</h2>
-            <p class="section-subtitle">Kombinasi tiga item terkurasi dalam tampilan grid statis.</p>
-          </div>
-        </div>
-        <div class="bundles-grid">
-          <article class="bundle-card">
-            <div class="bundle-thumbs">
-              <img src="aset/Gemini_Generated_Image_703d4845dfc36063.jpeg" alt="Assault Backpack" />
-              <img src="aset/Gemini_Generated_Image_703d4845dfc36063 (2).jpeg" alt="Plate Carrier" />
-              <img src="aset/Gemini_Generated_Image_703d4845dfc36063 (4).jpeg" alt="Carbon Gloves" />
-            </div>
-            <div class="bundle-header">
-              <div>
-                <h3 class="bundle-name">Field Operator Kit</h3>
-                <p style="font-size:0.82rem;color:var(--text-secondary);margin-top:4px;">Set perlengkapan lapangan olive & coyote</p>
-              </div>
-              <span class="bundle-save">HEMAT 12%</span>
-            </div>
-            <ul class="bundle-list">
-              <li>Assault Backpack 35L OD</li>
-              <li>Modular Plate Carrier Vest</li>
-              <li>Hard-Knuckle Carbon Gloves</li>
-            </ul>
-            <div class="bundle-footer">
-              <div class="price-block">
-                <span class="price-old">Rp 4.585.000</span>
-                <span class="price-now">Rp 4.034.800</span>
-              </div>
-              <button type="button" class="add-btn" onclick="openCheckout('Field Operator Kit', 4034800)">Beli</button>
-            </div>
-          </article>
-
-          <article class="bundle-card">
-            <div class="bundle-thumbs">
-              <img src="aset/Gemini_Generated_Image_192b0d132a9bddd8.jpeg" alt="Recon Knife" />
-              <img src="aset/Gemini_Generated_Image_192b0d132a9bddd8 (1).jpeg" alt="Tomahawk" />
-              <img src="aset/Gemini_Generated_Image_192b0d132a9bddd8 (2).jpeg" alt="Folding Knife" />
-            </div>
-            <div class="bundle-header">
-              <div>
-                <h3 class="bundle-name">Survival Blade Pack</h3>
-                <p style="font-size:0.82rem;color:var(--text-secondary);margin-top:4px;">Kombo bilah fixed, tomahawk & pisau lipat</p>
-              </div>
-              <span class="bundle-save">HEMAT 15%</span>
-            </div>
-            <ul class="bundle-list">
-              <li>Recon Fixed-Blade Knife G10</li>
-              <li>Breaching Tomahawk Axe Tan</li>
-              <li>Tactical Folding Knife Serrated</li>
-            </ul>
-            <div class="bundle-footer">
-              <div class="price-block">
-                <span class="price-old">Rp 2.860.000</span>
-                <span class="price-now">Rp 2.431.000</span>
-              </div>
-              <button type="button" class="add-btn" onclick="openCheckout('Survival Blade Pack', 2431000)">Beli</button>
-            </div>
-          </article>
-
-          <article class="bundle-card">
-            <div class="bundle-thumbs">
-              <img src="aset/947772f6-74c3-4e98-ba20-4d06c6e56754.webp" alt="M4A1 CQB" />
-              <img src="aset/3757beb7-33b6-49e3-acd5-987be5429c2f.webp" alt="G19 Tactical" />
-              <img src="aset/82171482-3185-4d7d-a1f7-e9a1258be66b.webp" alt="5.56 Box" />
-            </div>
-            <div class="bundle-header">
-              <div>
-                <h3 class="bundle-name">Range Display Set</h3>
-                <p style="font-size:0.82rem;color:var(--text-secondary);margin-top:4px;">Paket flagship M4A1 + G19 + Box 5.56</p>
-              </div>
-              <span class="bundle-save">HEMAT 10%</span>
-            </div>
-            <ul class="bundle-list">
-              <li>M4A1 CQB Block II</li>
-              <li>G19 Tactical RMR + Light</li>
-              <li>TACSHOP 5.56×45mm NATO</li>
-            </ul>
-            <div class="bundle-footer">
-              <div class="price-block">
-                <span class="price-old">Rp 10.790.000</span>
-                <span class="price-now">Rp 9.711.000</span>
-              </div>
-              <button type="button" class="add-btn" onclick="openCheckout('Range Display Set', 9711000)">Beli</button>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="tentang" style="padding-top:12px;">
-      <div class="container">
-        <div class="brand-banner">
-          <img src="aset/Gemini_Generated_Image_548e101cde57df96.jpeg" alt="Lambang Resmi TACSHOP" class="brand-banner-logo" />
-          <div>
-            <span class="eyebrow">Tentang Brand</span>
-            <h2>Built for Precision. Styled for Action.</h2>
-            <p>
-              Template website <strong>TACSHOP</strong> ini menggunakan HTML dan CSS murni dengan tema warna <em>Olive Drab</em>, <em>Coyote Gold</em>, dan <em>Slate Charcoal</em> agar mudah dimodifikasi sesuai kebutuhan Anda.
-            </p>
-            <div class="promo-code-box">
-              <span>Kode Promo Demo: <strong>TAC10</strong></span>
-            </div>
-          </div>
+          <h2>Tentang TACSHOP</h2>
+          <p>
+            Website ini adalah demo e-commerce berbasis HTML, CSS, dan JavaScript murni yang menampilkan katalog perlengkapan taktis lengkap dengan fitur pencarian, filter kategori, keranjang belanja, serta simulasi checkout.
+          </p>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- FOOTER -->
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-col">
-          <a href="#beranda" class="brand">
-            <img src="aset/Gemini_Generated_Image_548e101cde57df96.jpeg" alt="Logo TACSHOP" class="brand-logo" />
-            <div class="brand-text">
-              <span class="brand-name">TACSHOP</span>
-              <span class="brand-sub">Tactical Gear E-Shop</span>
-            </div>
-          </a>
-          <p>
-            Template etalase web bertema perlengkapan taktis modern menggunakan HTML dan CSS murni tanpa JavaScript.
-          </p>
-        </div>
-
-        <div class="footer-col">
-          <h4>Kategori</h4>
-          <ul class="footer-links">
-            <li><a href="#kat-gear">Gear &amp; Apparel</a></li>
-            <li><a href="#kat-blades">Blades &amp; Tools</a></li>
-            <li><a href="#kat-pistols">Pistols</a></li>
-            <li><a href="#kat-rifles">Rifles</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4>Navigasi</h4>
-          <ul class="footer-links">
-            <li><a href="#beranda">Beranda</a></li>
-            <li><a href="#kategori">Kategori</a></li>
-            <li><a href="#paket">Paket Loadout</a></li>
-            <li><a href="#tentang">Tentang</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>© 2026 TACSHOP — Tactical Gear E-Shop (HTML & CSS Template)</span>
-        <span class="mono">HTML / CSS Only</span>
-      </div>
+    <div class="container footer-inner">
+      <p>© 2026 TACSHOP — Tactical Gear E-Shop (Demo Proyek)</p>
+      <p class="footer-note">Semua harga dan transaksi bersifat simulasi.</p>
     </div>
   </footer>
 
-  <!-- MODAL CHECKOUT SEDERHANA -->
-<div class="co-backdrop" id="coBackdrop" onclick="if(event.target === this) closeCheckout()">
-  <div class="co-modal">
-    <button type="button" class="co-close" onclick="closeCheckout()" aria-label="Tutup">✕</button>
+  <!-- BACKDROP -->
+  <div class="backdrop" id="backdrop"></div>
 
-    <!-- FORM CHECKOUT -->
-    <div id="coFormWrap">
-      <span class="eyebrow">Checkout Cepat</span>
-      <h3 class="co-title">Form Pemesanan</h3>
-
-      <div class="co-product-box">
-        <span id="coProductName">Nama Produk</span>
-        <strong class="mono" id="coProductPrice">Rp 0</strong>
-      </div>
-
-      <form id="coForm" class="co-form" onsubmit="submitCheckout(event)">
-        <div class="co-field">
-          <label for="coQty">Jumlah</label>
-          <input type="number" id="coQty" min="1" value="1" oninput="updateTotal()" required />
-        </div>
-        <div class="co-field">
-          <label for="coName">Nama Lengkap</label>
-          <input type="text" id="coName" placeholder="Budi Santoso" required />
-        </div>
-        <div class="co-field">
-          <label for="coPhone">No. WhatsApp / HP</label>
-          <input type="tel" id="coPhone" placeholder="0812-3456-7890" required />
-        </div>
-        <div class="co-field">
-          <label for="coAddress">Alamat Pengiriman</label>
-          <textarea id="coAddress" rows="2" placeholder="Jl. Contoh No. 12, Kota..." required></textarea>
-        </div>
-        <div class="co-field">
-          <label for="coPay">Metode Pembayaran</label>
-          <select id="coPay">
-            <option value="QRIS">QRIS Instant</option>
-            <option value="Transfer Bank">Transfer Bank / VA</option>
-            <option value="COD">Bayar di Tempat (COD)</option>
-          </select>
-        </div>
-
-        <div class="co-total-row">
-          <span>Total Pembayaran</span>
-          <strong class="mono" id="coTotal">Rp 0</strong>
-        </div>
-
-        <button type="submit" class="btn btn-primary" style="width:100%;">Konfirmasi Pesanan</button>
-      </form>
+  <!-- DRAWER KERANJANG -->
+  <aside class="drawer" id="cartDrawer">
+    <div class="drawer-header">
+      <h3>Keranjang Belanja</h3>
+      <button type="button" class="close-btn" id="closeCartBtn">✕</button>
     </div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-footer">
+      <div class="total-row">
+        <span>Total</span>
+        <strong id="cartTotal">Rp 0</strong>
+      </div>
+      <button type="button" class="btn btn-primary btn-block" id="openCheckoutBtn">Lanjut Checkout</button>
+    </div>
+  </aside>
 
-    <!-- TAMPILAN SUKSES -->
-    <div id="coSuccess" style="display:none; text-align:center; padding:20px 0;">
-      <div style="font-size:2.5rem; color:#7ea15b; margin-bottom:8px;">✓</div>
-      <h3 class="co-title">Pesanan Diterima!</h3>
-      <p style="color:var(--text-secondary); font-size:0.9rem; margin:10px 0 18px;" id="coSuccessMsg"></p>
-      <button type="button" class="btn btn-primary" onclick="closeCheckout()">Selesai</button>
+  <!-- MODAL CHECKOUT -->
+  <div class="modal" id="checkoutModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Checkout Pesanan</h3>
+        <button type="button" class="close-btn" id="closeCheckoutBtn">✕</button>
+      </div>
+      <form id="checkoutForm" class="checkout-form" novalidate>
+        <div class="form-group">
+          <label for="buyerName">Nama Lengkap *</label>
+          <input type="text" id="buyerName" placeholder="Masukkan nama lengkap" />
+          <small class="error-msg" id="errName"></small>
+        </div>
+        <div class="form-group">
+          <label for="buyerPhone">No. HP / WhatsApp *</label>
+          <input type="tel" id="buyerPhone" placeholder="Contoh: 081234567890" />
+          <small class="error-msg" id="errPhone"></small>
+        </div>
+        <div class="form-group">
+          <label for="buyerAddress">Alamat Pengiriman *</label>
+          <textarea id="buyerAddress" rows="3" placeholder="Masukkan alamat lengkap"></textarea>
+          <small class="error-msg" id="errAddress"></small>
+        </div>
+        <div class="total-row">
+          <span>Total Pembayaran</span>
+          <strong id="checkoutTotal">Rp 0</strong>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Buat Pesanan</button>
+      </form>
+      <div id="orderSuccess" class="order-success" hidden>
+        <h4>Pesanan Berhasil!</h4>
+        <p id="orderSuccessText"></p>
+        <button type="button" class="btn btn-primary" id="doneOrderBtn">Selesai</button>
+      </div>
     </div>
   </div>
-</div>
+
+  <!-- Tetap gunakan file products.js yang sudah ada -->
+  <script src="products.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
