@@ -553,11 +553,11 @@ button, input, textarea {
   overflow-y: auto;
 }
 
-.checkout-form, .drawer-body::-webkit-scrollbar {
+.checkout-form::-webkit-scrollbar , .drawer-body::-webkit-scrollbar {
   width: 6px;
 }
 
-.checkout-form, .drawer-body::-webkit-scrollbar-thumb {
+.checkout-form::-webkit-scrollbar-thumb, .drawer-body::-webkit-scrollbar-thumb {
   background: var(--olive);
   border-radius: 99px;
 }
