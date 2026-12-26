@@ -22,6 +22,7 @@
         <a href="#beranda">Beranda</a>
         <a href="#katalog">Katalog</a>
         <a href="#tentang">Tentang</a>
+        <a href="#kontak">Kontak</a>
       </nav>
 
       <button type="button" class="cart-btn" id="openCartBtn">
@@ -69,12 +70,36 @@
         <div>
           <h2>Tentang TACSHOP</h2>
           <p>
-            Website ini adalah demo e-commerce berbasis HTML, CSS, dan JavaScript murni yang menampilkan katalog perlengkapan taktis lengkap dengan fitur pencarian, filter kategori, keranjang belanja, serta simulasi checkout.
+            ini adalah template demo proyek e-commerce sederhana untuk penjualan perlengkapan taktis. Semua harga dan transaksi bersifat simulasi, tidak ada pembayaran nyata yang dilakukan.
           </p>
         </div>
       </div>
     </section>
   </main>
+
+  <!-- KONTAK -->
+    <section class="section contact-section" id="kontak">
+      <div class="container">
+        <div class="section-header">
+          <h2>Kontak Kami</h2>
+          <p>Hubungi kami untuk informasi produk atau pertanyaan seputar pesanan.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h4>Email</h4>
+            <p>support@tacshop-demo.id</p>
+          </div>
+          <div class="contact-card">
+            <h4>WhatsApp</h4>
+            <p>+62 812-3456-7890</p>
+          </div>
+          <div class="contact-card">
+            <h4>Alamat</h4>
+            <p>negeri Ohio</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
   <!-- FOOTER -->
   <footer class="site-footer">
@@ -125,6 +150,10 @@
           <label for="buyerAddress">Alamat Pengiriman *</label>
           <textarea id="buyerAddress" rows="3" placeholder="Masukkan alamat lengkap"></textarea>
           <small class="error-msg" id="errAddress"></small>
+        </div>
+        <div class="order-summary">
+          <h4>Ringkasan Pesanan</h4>
+          <ul id="orderSummary"></ul>
         </div>
         <div class="total-row">
           <span>Total Pembayaran</span>

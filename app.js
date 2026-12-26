@@ -1,4 +1,4 @@
-// Data & State Sederhana
+// Data & State
 let activeCategory = 'all';
 let searchQuery = '';
 let cart = JSON.parse(localStorage.getItem('tacshop_cart') || '[]');
@@ -25,7 +25,7 @@ function getCategoryName(id) {
   return cat ? cat.name : id;
 }
 
-// 1. Render Tombol Filter Kategori
+//Render Tombol Filter Kategori
 function renderFilters() {
   const wrap = document.getElementById('filterPills');
   const allBtn = `<button type="button" class="pill ${activeCategory === 'all' ? 'active' : ''}" data-cat="all">Semua (${PRODUCTS.length})</button>`;
@@ -45,7 +45,7 @@ function renderFilters() {
   });
 }
 
-// 2. Render Katalog Produk (dengan Pencarian & Filter)
+//Render Katalog Produk (dengan Pencarian & Filter)
 function renderProducts() {
   const grid = document.getElementById('productGrid');
   const info = document.getElementById('resultsCount');
@@ -90,7 +90,7 @@ function renderProducts() {
   });
 }
 
-// 3. Logika Keranjang Belanja
+//Logika Keranjang Belanja
 function addToCart(id) {
   const existing = cart.find((item) => item.id === id);
   if (existing) {
@@ -168,7 +168,7 @@ function renderCart() {
   container.querySelectorAll('[data-del]').forEach((b) => b.onclick = () => removeItem(b.dataset.del));
 }
 
-// 4. Drawer & Modal Checkout + Validasi
+//Drawer & Modal Checkout + Validasi
 const backdrop = document.getElementById('backdrop');
 const cartDrawer = document.getElementById('cartDrawer');
 const checkoutModal = document.getElementById('checkoutModal');
@@ -195,6 +195,20 @@ document.getElementById('openCheckoutBtn').onclick = () => {
     alert('Keranjang masih kosong. Tambahkan produk terlebih dahulu.');
     return;
   }
+
+  // Render ringkasan pesanan di modal checkout
+  const summaryList = document.getElementById('orderSummary');
+  summaryList.innerHTML = cart.map((item) => {
+    const p = getProduct(item.id);
+    if (!p) return '';
+    return `
+      <li>
+        <span>${p.name} (x${item.qty})</span>
+        <strong>${formatRupiah(p.priceIDR * item.qty)}</strong>
+      </li>
+    `;
+  }).join('');
+
   cartDrawer.classList.remove('open');
   document.getElementById('checkoutForm').hidden = false;
   document.getElementById('orderSuccess').hidden = true;
@@ -203,15 +217,51 @@ document.getElementById('openCheckoutBtn').onclick = () => {
 
 document.getElementById('checkoutForm').addEventListener('submit', (e) => {
   e.preventDefault();
+  
   const name = document.getElementById('buyerName').value.trim();
   const phone = document.getElementById('buyerPhone').value.trim();
   const address = document.getElementById('buyerAddress').value.trim();
 
-  let valid = true;
-  document.getElementById('errName').textContent = '';
-  document.getElementById('errPhone').textContent = '';
-  document.getElementById('errAddress').textContent = '';
+  const errName = document.getElementById('errName');
+  const errPhone = document.getElementById('errPhone');
+  const errAddress = document.getElementById('errAddress');
 
+  let valid = true;
+
+  // Reset pesan error sebelum validasi ulang
+  errName.textContent = '';
+  errPhone.textContent = '';
+  errAddress.textContent = '';
+
+  //Validasi Nama Lengkap
+  if (name === '') {
+    errName.textContent = 'Nama lengkap wajib diisi.';
+    valid = false;
+  } else if (name.length < 3) {
+    errName.textContent = 'Nama lengkap minimal 3 karakter.';
+    valid = false;
+  }
+
+  //Validasi No. HP / WhatsApp (hanya angka, 10-14 digit)
+  const phoneRegex = /^[0-9]{10,14}$/;
+  if (phone === '') {
+    errPhone.textContent = 'Nomor HP / WhatsApp wajib diisi.';
+    valid = false;
+  } else if (!phoneRegex.test(phone)) {
+    errPhone.textContent = 'Masukkan nomor HP yang valid (10–14 digit angka tanpa spasi).';
+    valid = false;
+  }
+
+  //Validasi Alamat Pengiriman
+  if (address === '') {
+    errAddress.textContent = 'Alamat pengiriman wajib diisi.';
+    valid = false;
+  } else if (address.length < 10) {
+    errAddress.textContent = 'Alamat terlalu singkat, mohon lengkapi (minimal 10 karakter).';
+    valid = false;
+  }
+
+  // Hentikan proses jika ada data yang tidak valid
   if (!valid) return;
 
   const totalText = formatRupiah(getCartTotal());

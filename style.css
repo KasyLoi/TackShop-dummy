@@ -477,6 +477,7 @@ button, input, textarea {
   margin-top: 8px;
 }
 
+
 .qty-box {
   display: inline-flex;
   align-items: center;
@@ -535,10 +536,13 @@ button, input, textarea {
 
 .modal-card {
   width: min(460px, 100%);
+  max-height: 90vh;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
 .checkout-form {
@@ -546,6 +550,16 @@ button, input, textarea {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  overflow-y: auto;
+}
+
+.checkout-form, .drawer-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.checkout-form, .drawer-body::-webkit-scrollbar-thumb {
+  background: var(--olive);
+  border-radius: 99px;
 }
 
 .form-group {
@@ -595,6 +609,66 @@ button, input, textarea {
   margin-bottom: 18px;
 }
 
+/* KONTAK */
+.contact-section {
+  border-top: 1px solid var(--border);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.contact-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+
+.contact-card h4 {
+  color: var(--gold);
+  font-size: 0.9rem;
+  margin-bottom: 4px;
+}
+
+.contact-card p {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* RINGKASAN PESANAN DI MODAL CHECKOUT */
+.order-summary {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 12px;
+}
+
+.order-summary h4 {
+  font-size: 0.85rem;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.order-summary ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 140px;
+  overflow-y: auto;
+}
+
+.order-summary li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text);
+}
+
 /* RESPONSIVE */
 @media (max-width: 900px) {
   .product-grid {
@@ -606,7 +680,8 @@ button, input, textarea {
   .main-nav {
     display: none;
   }
-  .product-grid {
+  .product-grid,
+  .contact-grid {
     grid-template-columns: 1fr;
   }
   .about-box {
