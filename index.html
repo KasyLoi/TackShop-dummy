@@ -3,10 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta
-    name="description"
-    content="TACSHOP — Etalase e-commerce simulasi untuk perlengkapan taktis, ransel, jaket, sepatu boots, bilah survival, dan unit koleksi."
-  />
   <title>TACSHOP — Tactical Gear E-Shop</title>
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -15,43 +11,23 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="#beranda" class="brand">
-        <img
-          src="aset/Gemini_Generated_Image_548e101cde57df96.jpeg"
-          alt="Logo TACSHOP"
-          class="brand-logo"
-          width="40"
-          height="40"
-        />
-        <div class="brand-text">
+        <img src="aset/Gemini_Generated_Image_548e101cde57df96.jpeg" alt="Logo TACSHOP" class="brand-logo" />
+        <div>
           <span class="brand-name">TACSHOP</span>
           <span class="brand-sub">Tactical Gear E-Shop</span>
         </div>
       </a>
 
-      <nav class="main-nav" id="mainNav" aria-label="Navigasi utama">
+      <nav class="main-nav">
         <a href="#beranda">Beranda</a>
-        <a href="#katalog">Produk</a>
-        <a href="#tentang">Tentang Kami</a>
+        <a href="#katalog">Katalog</a>
+        <a href="#tentang">Tentang</a>
         <a href="#kontak">Kontak</a>
       </nav>
 
-      <div class="header-actions">
-        <button type="button" class="cart-btn" id="openCartBtn" aria-label="Buka keranjang belanja">
-          Keranjang (<span id="cartCount">0</span>)
-        </button>
-        <button
-          type="button"
-          class="menu-toggle"
-          id="menuToggleBtn"
-          aria-expanded="false"
-          aria-controls="mainNav"
-          aria-label="Buka menu navigasi"
-        >
-          <span class="menu-line"></span>
-          <span class="menu-line"></span>
-          <span class="menu-line"></span>
-        </button>
-      </div>
+      <button type="button" class="cart-btn" id="openCartBtn">
+        Keranjang (<span id="cartCount">0</span>)
+      </button>
     </div>
   </header>
 
@@ -62,13 +38,13 @@
         <p class="eyebrow">Koleksi Resmi 2026</p>
         <h1 class="hero-title">Perlengkapan <span>Taktis</span> Siap Medan Berat</h1>
         <p class="hero-desc">
-          Temukan koleksi lengkap ransel, jaket, sepatu boots, bilah survival, hingga unit display resmi TACSHOP dalam satu etalase yang rapi dan mudah digunakan.
+          Temukan koleksi lengkap ransel, jaket, sepatu boots, bilah survival, hingga unit display resmi TACSHOP dalam satu etalase sederhana.
         </p>
         <a href="#katalog" class="btn btn-primary">Lihat Katalog</a>
       </div>
     </section>
 
-    <!-- KATALOG PRODUK -->
+    <!-- KATALOG -->
     <section class="section" id="katalog">
       <div class="container">
         <div class="section-header">
@@ -78,16 +54,8 @@
 
         <!-- PENCARIAN & FILTER -->
         <div class="controls">
-          <div class="search-wrap">
-            <input
-              type="search"
-              id="searchInput"
-              class="search-input"
-              placeholder="Cari nama produk, kategori, atau SKU..."
-              aria-label="Cari produk"
-            />
-          </div>
-          <div class="filter-pills" id="filterPills" role="group" aria-label="Filter kategori produk"></div>
+          <input type="search" id="searchInput" class="search-input" placeholder="Cari nama produk atau SKU..." />
+          <div class="filter-pills" id="filterPills"></div>
         </div>
 
         <!-- GRID PRODUK -->
@@ -95,175 +63,113 @@
       </div>
     </section>
 
-    <!-- TENTANG KAMI -->
+    <!-- TENTANG -->
     <section class="section about-section" id="tentang">
       <div class="container about-box">
-        <img
-          src="aset/Gemini_Generated_Image_548e101cde57df96.jpeg"
-          alt="Logo TACSHOP"
-          class="about-logo"
-          width="96"
-          height="96"
-          loading="lazy"
-        />
+        <img src="aset/Gemini_Generated_Image_548e101cde57df96.jpeg" alt="Logo TACSHOP" class="about-logo" />
         <div>
-          <h2>Tentang Kami</h2>
+          <h2>Tentang TACSHOP</h2>
           <p>
-            TACSHOP adalah proyek simulasi toko online sederhana untuk menampilkan koleksi perlengkapan taktis secara rapi, responsif, dan interaktif. Seluruh harga, keranjang belanja, dan proses checkout pada website ini bersifat simulasi tanpa pembayaran nyata.
+            ini adalah template demo proyek e-commerce sederhana untuk penjualan perlengkapan taktis. Semua harga dan transaksi bersifat simulasi, tidak ada pembayaran nyata yang dilakukan.
           </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- KONTAK -->
-    <section class="section contact-section" id="kontak">
-      <div class="container">
-        <div class="section-header">
-          <h2>Kontak Kami</h2>
-          <p>Hubungi kami untuk informasi produk atau pertanyaan seputar pesanan simulasi.</p>
-        </div>
-        <div class="contact-grid">
-          <div class="contact-card">
-            <h3>Email</h3>
-            <p>support@tacshop-demo.id</p>
-          </div>
-          <div class="contact-card">
-            <h3>WhatsApp</h3>
-            <p>+62 812-3456-7890</p>
-          </div>
-          <div class="contact-card">
-            <h3>Alamat</h3>
-            <p>Jl. Sudirman No. 45, Jakarta Selatan (Alamat Simulasi)</p>
-          </div>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- KONTAK -->
+    <section class="section contact-section" id="kontak">
+      <div class="container">
+        <div class="section-header">
+          <h2>Kontak Kami</h2>
+          <p>Hubungi kami untuk informasi produk atau pertanyaan seputar pesanan.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h4>Email</h4>
+            <p>support@tacshop-demo.id</p>
+          </div>
+          <div class="contact-card">
+            <h4>WhatsApp</h4>
+            <p>+62 812-3456-7890</p>
+          </div>
+          <div class="contact-card">
+            <h4>Alamat</h4>
+            <p>negeri Ohio</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
   <!-- FOOTER -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>© 2026 TACSHOP — Tactical Gear E-Shop</p>
+      <p>© 2026 TACSHOP — Tactical Gear E-Shop (Demo Proyek)</p>
       <p class="footer-note">Semua harga dan transaksi bersifat simulasi.</p>
     </div>
   </footer>
 
   <!-- BACKDROP -->
-  <div class="backdrop" id="backdrop" aria-hidden="true"></div>
+  <div class="backdrop" id="backdrop"></div>
 
   <!-- DRAWER KERANJANG -->
-  <aside
-    class="drawer"
-    id="cartDrawer"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="cartTitle"
-    aria-hidden="true"
-  >
+  <aside class="drawer" id="cartDrawer">
     <div class="drawer-header">
-      <h3 id="cartTitle">Keranjang Belanja</h3>
-      <button type="button" class="close-btn" id="closeCartBtn" aria-label="Tutup keranjang">✕</button>
+      <h3>Keranjang Belanja</h3>
+      <button type="button" class="close-btn" id="closeCartBtn">✕</button>
     </div>
     <div class="drawer-body" id="cartItems"></div>
     <div class="drawer-footer">
-      <div class="summary-meta">
-        <span>Jumlah Barang</span>
-        <span id="cartItemCount">0 item</span>
-      </div>
       <div class="total-row">
-        <span>Total Belanja</span>
+        <span>Total</span>
         <strong id="cartTotal">Rp 0</strong>
       </div>
-      <div class="drawer-footer-actions">
-        <button type="button" class="btn btn-primary btn-block" id="openCheckoutBtn">Lanjut Checkout</button>
-        <button type="button" class="btn btn-ghost btn-block" id="clearCartBtn">Kosongkan Keranjang</button>
-      </div>
+      <button type="button" class="btn btn-primary btn-block" id="openCheckoutBtn">Lanjut Checkout</button>
     </div>
   </aside>
 
   <!-- MODAL CHECKOUT -->
-  <div
-    class="modal"
-    id="checkoutModal"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="checkoutTitle"
-    aria-hidden="true"
-  >
+  <div class="modal" id="checkoutModal">
     <div class="modal-card">
       <div class="modal-header">
-        <h3 id="checkoutTitle">Checkout Pesanan</h3>
-        <button type="button" class="close-btn" id="closeCheckoutBtn" aria-label="Tutup checkout">✕</button>
+        <h3>Checkout Pesanan</h3>
+        <button type="button" class="close-btn" id="closeCheckoutBtn">✕</button>
       </div>
-
       <form id="checkoutForm" class="checkout-form" novalidate>
         <div class="form-group">
           <label for="buyerName">Nama Lengkap *</label>
-          <input
-            type="text"
-            id="buyerName"
-            placeholder="Masukkan nama lengkap"
-            autocomplete="name"
-            aria-describedby="errName"
-          />
-          <small class="error-msg" id="errName" role="alert"></small>
+          <input type="text" id="buyerName" placeholder="Masukkan nama lengkap" />
+          <small class="error-msg" id="errName"></small>
         </div>
-
         <div class="form-group">
           <label for="buyerPhone">No. HP / WhatsApp *</label>
-          <input
-            type="tel"
-            id="buyerPhone"
-            inputmode="tel"
-            placeholder="Contoh: 081234567890"
-            autocomplete="tel"
-            aria-describedby="errPhone"
-          />
-          <small class="error-msg" id="errPhone" role="alert"></small>
+          <input type="tel" id="buyerPhone" placeholder="Contoh: 081234567890" />
+          <small class="error-msg" id="errPhone"></small>
         </div>
-
         <div class="form-group">
           <label for="buyerAddress">Alamat Pengiriman *</label>
-          <textarea
-            id="buyerAddress"
-            rows="3"
-            placeholder="Masukkan alamat lengkap beserta kota/kecamatan"
-            autocomplete="street-address"
-            aria-describedby="errAddress"
-          ></textarea>
-          <small class="error-msg" id="errAddress" role="alert"></small>
+          <textarea id="buyerAddress" rows="3" placeholder="Masukkan alamat lengkap"></textarea>
+          <small class="error-msg" id="errAddress"></small>
         </div>
-
         <div class="order-summary">
-          <div class="order-summary-head">
-            <h4>Ringkasan Pesanan</h4>
-            <span id="summaryCount">0 item</span>
-          </div>
+          <h4>Ringkasan Pesanan</h4>
           <ul id="orderSummary"></ul>
         </div>
-
-        <div class="total-row checkout-total-row">
+        <div class="total-row">
           <span>Total Pembayaran</span>
           <strong id="checkoutTotal">Rp 0</strong>
         </div>
-
         <button type="submit" class="btn btn-primary btn-block">Buat Pesanan</button>
       </form>
-
       <div id="orderSuccess" class="order-success" hidden>
-        <div class="success-mark" aria-hidden="true">✓</div>
-        <h4>Pesanan Berhasil Dicatat</h4>
-        <p class="order-code">Kode Pesanan: <strong id="orderCode">-</strong></p>
+        <h4>Pesanan Berhasil!</h4>
         <p id="orderSuccessText"></p>
-        <div class="order-receipt" id="orderReceipt"></div>
-        <button type="button" class="btn btn-primary btn-block" id="doneOrderBtn">Selesai</button>
+        <button type="button" class="btn btn-primary" id="doneOrderBtn">Selesai</button>
       </div>
     </div>
   </div>
 
-  <!-- NOTIFIKASI TOAST -->
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
+  <!-- Tetap gunakan file products.js yang sudah ada -->
   <script src="products.js"></script>
   <script src="app.js"></script>
 </body>

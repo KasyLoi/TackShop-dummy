@@ -1,4 +1,3 @@
-// Data logo & kategori utama TACSHOP
 const TACSHOP_LOGO = 'aset/Gemini_Generated_Image_548e101cde57df96.jpeg';
 
 const CATEGORIES = [
